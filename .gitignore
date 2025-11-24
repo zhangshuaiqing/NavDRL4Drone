@@ -5,34 +5,40 @@ __pycache__/
 *.pyo
 *.pyd
 
-# Logs and temp files
+# Logs
 *.log
-*.tmp
 
 # Environment
 .env
 .env.local
-*.env.*
+.env.*
 
-# Editors
+# Editor
 .vscode/
 .idea/
 *.swp
 *.swo
+*.tmp
 
 # Coverage
-.coverage
 coverage/
 htmlcov/
+.coverage
 
-# MyPy
+# Dependencies
+venv/
+.venv/
+node_modules/
 .mypy_cache/
-
-# PyTest
 .pytest_cache/
 
-# Distribution / packaging
+# Build
 dist/
 build/
-*.egg-info/
+target/
+.gradle/
+
+# System
+.DS_Store
+Thumbs.db
 ```

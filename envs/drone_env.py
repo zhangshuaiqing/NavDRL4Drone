@@ -140,6 +140,7 @@ class DroneNavigationEnv(gym.Env):
     def render(self, mode='human'):
         """渲染环境状态"""
         if mode == 'human':
+            plt.ion()  # 开启交互模式
             fig, ax = plt.subplots(1, 1, figsize=(8, 8))
             
             # 绘制边界
@@ -181,7 +182,9 @@ class DroneNavigationEnv(gym.Env):
             
             plt.title(f'Drone Navigation Environment - Step: {self.current_step}')
             plt.grid(True, linestyle='--', alpha=0.6)
-            plt.show()
+            plt.draw()
+            plt.pause(0.001)  # 短暂停留以便更新
+            plt.close(fig)  # 关闭图形以避免内存泄漏
 
 
 # 简单测试函数

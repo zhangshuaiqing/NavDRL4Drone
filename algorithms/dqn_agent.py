@@ -123,7 +123,9 @@ class SimpleDQNAgent:
                 reward = reward_batch[i]
                 
                 # 简单的梯度更新
-                grad = state * action * reward * 0.01  # 简化的梯度计算
+                # 将action扩展为与state相同的维度，通过重复或投影的方式
+                action_extended = np.tile(action, len(state) // len(action) + 1)[:len(state)]  # 重复action以匹配state长度
+                grad = state * action_extended * reward * 0.01  # 简化的梯度计算
                 self.weights += grad.reshape(-1, 1) * self.lr
         else:
             # 离散动作空间的训练
