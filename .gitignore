@@ -1,0 +1,44 @@
+```
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Logs
+*.log
+
+# Environment
+.env
+.env.local
+.env.*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*.tmp
+
+# Coverage
+coverage/
+htmlcov/
+.coverage
+
+# Dependencies
+venv/
+.venv/
+node_modules/
+.mypy_cache/
+.pytest_cache/
+
+# Build
+dist/
+build/
+target/
+.gradle/
+
+# System
+.DS_Store
+Thumbs.db
+```
