@@ -80,7 +80,7 @@ class SimpleDQNAgent:
         else:
             if training and random.random() < self.epsilon:
                 # 随机离散动作
-                return random.randrange(self.action_dim)
+                return random.randrange(self.action_dim) 
             
             # 计算每个动作的值
             q_values = [np.dot(state, w) for w in self.weights]
@@ -123,7 +123,8 @@ class SimpleDQNAgent:
                 reward = reward_batch[i]
                 
                 # 简单的梯度更新
-                grad = state * action * reward * 0.01  # 简化的梯度计算
+                # grad = state * action * reward * 0.01  # 简化的梯度计算
+                grad = state * action.reshape(-1) * reward * 0.01  # 确保 action 为一维数组
                 self.weights += grad.reshape(-1, 1) * self.lr
         else:
             # 离散动作空间的训练
